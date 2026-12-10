@@ -1,0 +1,921 @@
+{
+  "format": "flightv2.jsbsim_aero",
+  "version": 1,
+  "name": "MD11_JSBSim_direct",
+  "aircraft_family": "MD11",
+  "parameters": {
+    "mSim": 180531.212266679,
+    "Ixx": 17876459.66190818,
+    "Iyy": 52038462.18102733,
+    "Izz": 75400696.81736185,
+    "Ixz": 0.005370884173632893,
+    "S": 338.91028992,
+    "b": 51.6636,
+    "cBar": 6.559296,
+    "StaticThrust": 803348.8237160463
+  },
+  "inertia_tensor_kg_m2": [
+    [
+      17876459.66190818,
+      0.0,
+      -0.005370884173632893
+    ],
+    [
+      0.0,
+      52038462.18102733,
+      0.0
+    ],
+    [
+      -0.005370884173632893,
+      0.0,
+      75400696.81736185
+    ]
+  ],
+  "aerorp_from_cg_body_m": [
+    -2.5148605836022853e-05,
+    0.0,
+    -1.5291416140843088
+  ],
+  "source": {
+    "path": "JSBSim/aircraft/MD11/MD11.xml",
+    "sha256": "8addf6e948beaa287813107175cbaa31a50cd96cb9f63805c9e225906b8bffc2",
+    "jsbsim_version": "1.3.1",
+    "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/MD11/MD11.xml",
+    "fileheader": "<fileheader>\n        <author> Unknown </author>\n        <filecreationdate>2003-01-01</filecreationdate>\n        <version> $Revision: 1.10 $ </version>\n        <description> McDonnell Douglas MD-11 </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n    </fileheader>\n\n    ",
+    "engines": [
+      {
+        "file": "JSBSim/engine/CF6-80C2.xml",
+        "type": "turbine_engine",
+        "reference_thrust_lbf": 60200.0,
+        "rated_power_hp": null,
+        "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+      },
+      {
+        "file": "JSBSim/engine/CF6-80C2.xml",
+        "type": "turbine_engine",
+        "reference_thrust_lbf": 60200.0,
+        "rated_power_hp": null,
+        "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+      },
+      {
+        "file": "JSBSim/engine/CF6-80C2.xml",
+        "type": "turbine_engine",
+        "reference_thrust_lbf": 60200.0,
+        "rated_power_hp": null,
+        "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+      }
+    ],
+    "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+  },
+  "configuration": {
+    "loading": "Default source tanks/payload; mass, CG and full inertia frozen",
+    "cg_structural_m": [
+      33.66767485139416,
+      0.0,
+      -1.5291416140843088
+    ],
+    "lef_rad": 0.0,
+    "gear": 0.0,
+    "flap_range_deg": 30.0,
+    "controls": "Radians, ideal direct surfaces; u0+u6 pitch, u1 left aileron, -u1 right, u2 rudder. u4 unused.",
+    "propulsion": "Equivalent axial thrust at CG: sum of resolved source engine milthrust ratings, with flightv2 density/altitude lapse. No stock engine, propeller, governor, afterburner or asymmetric thrust dynamics.",
+    "flight_control": "Stock control augmentation, feel, actuator schedules and BLC bypassed; clean flap/speedbrake settings for validation",
+    "flaps": "Flap radians converted using source degrees/normalization; checks use zero flap.",
+    "omitted_couplings": "No propwash/BLC/engine-coupling dynamics added."
+  },
+  "fixed_properties": {},
+  "inactive_control_indices": [
+    4
+  ],
+  "alpha_dot_coupling": true,
+  "current_lift_induced_drag": true,
+  "limits": {
+    "mach": [
+      0.2,
+      0.85
+    ],
+    "altitude_m": [
+      500.0,
+      10000.0
+    ],
+    "alpha_rad": [
+      -0.12,
+      0.3
+    ],
+    "beta_abs_rad": 0.1
+  },
+  "functions": [
+    {
+      "name": "aero/coefficient/CD0",
+      "axis": "DRAG",
+      "description": "Drag_at_zero_lift",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "aero/alpha-rad"
+            ],
+            "row": [
+              -1.57,
+              -0.26,
+              0.0,
+              0.26,
+              1.57
+            ],
+            "values": [
+              1.5,
+              0.038,
+              0.019,
+              0.038,
+              1.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDi",
+      "axis": "DRAG",
+      "description": "Induced_drag",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "aero/cl-squared"
+          },
+          {
+            "op": "value",
+            "value": 0.042
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDmach",
+      "axis": "DRAG",
+      "description": "Drag_due_to_mach",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "velocities/mach"
+            ],
+            "row": [
+              0.0,
+              0.79,
+              1.1,
+              1.8
+            ],
+            "values": [
+              0.0,
+              0.0,
+              0.023,
+              0.015
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDflap",
+      "axis": "DRAG",
+      "description": "Drag_due_to_flaps",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/flap-pos-norm"
+          },
+          {
+            "op": "value",
+            "value": 0.057
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDgear",
+      "axis": "DRAG",
+      "description": "Drag_due_to_gear",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "gear/gear-pos-norm"
+          },
+          {
+            "op": "value",
+            "value": 0.013
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDsb",
+      "axis": "DRAG",
+      "description": "Drag_due_to_speedbrakes",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/speedbrake-pos-norm"
+          },
+          {
+            "op": "value",
+            "value": 0.019
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDbeta",
+      "axis": "DRAG",
+      "description": "Drag_due_to_sideslip",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "aero/beta-rad"
+            ],
+            "row": [
+              -1.57,
+              -0.26,
+              0.0,
+              0.26,
+              1.57
+            ],
+            "values": [
+              1.23,
+              0.05,
+              0.0,
+              0.05,
+              1.23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CDde",
+      "axis": "DRAG",
+      "description": "Drag_due_to_Elevator_Deflection",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/mag-elevator-pos-rad"
+          },
+          {
+            "op": "value",
+            "value": 0.057
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CYb",
+      "axis": "SIDE",
+      "description": "Side_force_due_to_beta",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "aero/beta-rad"
+          },
+          {
+            "op": "value",
+            "value": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CLalpha",
+      "axis": "LIFT",
+      "description": "Lift_due_to_alpha",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "aero/alpha-rad"
+            ],
+            "row": [
+              -0.2,
+              0.0,
+              0.23,
+              0.6
+            ],
+            "values": [
+              -0.68,
+              0.2,
+              1.2,
+              0.6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/dCLflap",
+      "axis": "LIFT",
+      "description": "Delta_Lift_due_to_flaps",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/flap-pos-norm"
+          },
+          {
+            "op": "value",
+            "value": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/dCLsb",
+      "axis": "LIFT",
+      "description": "Delta_Lift_due_to_speedbrake",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/speedbrake-pos-norm"
+          },
+          {
+            "op": "value",
+            "value": -0.09
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/CLde",
+      "axis": "LIFT",
+      "description": "Lift_due_to_Elevator_Deflection",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/elevator-pos-rad"
+          },
+          {
+            "op": "value",
+            "value": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Clb",
+      "axis": "ROLL",
+      "description": "Roll_moment_due_to_beta",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/beta-rad"
+          },
+          {
+            "op": "value",
+            "value": -0.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Clp",
+      "axis": "ROLL",
+      "description": "Roll_moment_due_to_roll_rate",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/bi2vel"
+          },
+          {
+            "op": "property",
+            "name": "velocities/p-aero-rad_sec"
+          },
+          {
+            "op": "value",
+            "value": -0.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Clr",
+      "axis": "ROLL",
+      "description": "Roll_moment_due_to_yaw_rate",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/bi2vel"
+          },
+          {
+            "op": "property",
+            "name": "velocities/r-aero-rad_sec"
+          },
+          {
+            "op": "value",
+            "value": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Clda",
+      "axis": "ROLL",
+      "description": "Roll_moment_due_to_aileron",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/left-aileron-pos-rad"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "velocities/mach"
+            ],
+            "row": [
+              0.0,
+              2.0
+            ],
+            "values": [
+              0.1,
+              0.033
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cldr",
+      "axis": "ROLL",
+      "description": "Roll_moment_due_to_rudder",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/rudder-pos-rad"
+          },
+          {
+            "op": "value",
+            "value": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cmalpha",
+      "axis": "PITCH",
+      "description": "Pitch_moment_due_to_alpha",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/cbarw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/alpha-rad"
+          },
+          {
+            "op": "value",
+            "value": -0.6
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cmde",
+      "axis": "PITCH",
+      "description": "Pitch_moment_due_to_elevator",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/cbarw-ft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/elevator-pos-rad"
+          },
+          {
+            "op": "table",
+            "inputs": [
+              "velocities/mach"
+            ],
+            "row": [
+              0.0,
+              2.0
+            ],
+            "values": [
+              -1.2,
+              -0.3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cmq",
+      "axis": "PITCH",
+      "description": "Pitch_moment_due_to_pitch_rate",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/cbarw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/ci2vel"
+          },
+          {
+            "op": "property",
+            "name": "velocities/q-aero-rad_sec"
+          },
+          {
+            "op": "value",
+            "value": -17.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cmadot",
+      "axis": "PITCH",
+      "description": "Pitch_moment_due_to_alpha_rate",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/cbarw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/ci2vel"
+          },
+          {
+            "op": "property",
+            "name": "aero/alphadot-rad_sec"
+          },
+          {
+            "op": "value",
+            "value": -6.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cnb",
+      "axis": "YAW",
+      "description": "Yaw_moment_due_to_beta",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/beta-rad"
+          },
+          {
+            "op": "value",
+            "value": 0.12
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cnr",
+      "axis": "YAW",
+      "description": "Yaw_moment_due_to_yaw_rate",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "aero/bi2vel"
+          },
+          {
+            "op": "property",
+            "name": "velocities/r-aero-rad_sec"
+          },
+          {
+            "op": "value",
+            "value": -0.15
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cndr",
+      "axis": "YAW",
+      "description": "Yaw_moment_due_to_rudder",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/rudder-pos-rad"
+          },
+          {
+            "op": "value",
+            "value": -0.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "aero/coefficient/Cnda",
+      "axis": "YAW",
+      "description": "Adverse_yaw",
+      "expression": {
+        "op": "product",
+        "args": [
+          {
+            "op": "property",
+            "name": "aero/qbar-psf"
+          },
+          {
+            "op": "property",
+            "name": "metrics/Sw-sqft"
+          },
+          {
+            "op": "property",
+            "name": "metrics/bw-ft"
+          },
+          {
+            "op": "property",
+            "name": "fcs/left-aileron-pos-rad"
+          },
+          {
+            "op": "value",
+            "value": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

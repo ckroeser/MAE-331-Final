@@ -1,0 +1,298 @@
+{
+  "input": "aircraft/f16_jsbsim.json",
+  "configuration": {
+    "loading": "JSBSim default fuel and pilot; entire mass/inertia frozen; see parameters",
+    "cg_structural_m": [
+      -4.874049461948618,
+      0.0,
+      -0.09078991759573436
+    ],
+    "lef_rad": 0.0,
+    "gear": 0.0,
+    "speedbrake_rad": 0.0,
+    "controls": "Physical radians, ideal actuators. u0+u6: stabilator; JSBSim aileron=u1, rudder=u2; flap=u5.",
+    "propulsion": "17800 lbf military-rated reference thrust with flightv2 lapse law; no afterburner/spool dynamics",
+    "flight_control": "Stock fly-by-wire/schedules bypassed in both comparison models"
+  },
+  "source": {
+    "path": "JSBSim/aircraft/f16/f16.xml",
+    "sha256": "78edd90534338204913c35ed50d7c222eecac1b83c454c73ad70bf6d4907ea2f",
+    "jsbsim_version": "1.3.1",
+    "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/f16/f16.xml",
+    "fileheader": "<fileheader>\n  <author> Erik Hofman </author>\n  <license licenseName=\"GPL (General Public License)\" licenseURL=\"http://www.gnu.org/licenses/gpl.html\" />\n  <filecreationdate>2001-12-28</filecreationdate>\n  <version> $Revision: 1.95 $ </version>\n  <description> Models an F-16A Block-32 (Basic US configuration) </description>\n  <note>\n   This model was created using data that is, or has been, publically\n   available by means of technical reports, textbooks, image graphs or\n   published code. This aircraft description file is in no way related\n   to the manufacturer of the real aircraft.\n   Neither the name of (any of) the authors nor the names of (any of) the\n   manufacturers may be used to endorse or promote products derived from\n   this file.\n\n   The data is provided ''as is'' and any express or implied\n   warranties, including, but not limitted to the implied warranties of\n   merchantability and fitness for a particular purpose are disclaimed.\n  </note>\n  <reference refID=\"ISBN 0-7232-3458-2\" author=\"William Green\" title=\"General Dynamics F-16 Dash-1\" date=\"1987\" />\n  <reference refID=\"NASA TP-1538\" author=\"\" title=\"wind tunnel data\" date=\"12/1979\" />\n  <reference refID=\"None\" author=\"Richard Murray\" title=\"http://www.cds.caltech.edu/~murray/projects/afosr95-vehicles/models/f16/\" date=\"n/a\" />\n  <reference refID=\"H-1999\" author=\"NASA\" title=\"Dynamic ground effects flight test of an F-15 aircraft\" date=\"n/a\" />\n  <reference refID=\"H-2177\" author=\"NASA\" title=\"Dynamic ground effect for a Cranked Arrow Wing Airplane\" date=\"n/a\" />\n  <reference refID=\"None\" author=\"n/a\" title=\"http://www.codeonemagazine.com/archives/1991/articles/jul_91/july2a_91.html\" date=\"n/a\" />\n </fileheader>\n\n ",
+    "license": "GPL (General Public License); preserve original author/license notice when distributing derived data."
+  },
+  "snapshots": {
+    "n": 25,
+    "force_N_moment_Nm_max_abs_difference": [
+      2.1145751816220582e-10,
+      1.418811734765768e-10,
+      3.259629011154175e-09,
+      4.373021511128172e-06,
+      0.0037764012758998433,
+      0.00023475901980418712
+    ],
+    "native_atmosphere_acceleration_max_abs_difference": [
+      0.0066503203520343335,
+      2.7188290864899045e-05,
+      0.053667929163164985,
+      8.919020981101866e-06,
+      4.146511178138024e-06,
+      4.1464538463875655e-06
+    ]
+  },
+  "cases": [
+    {
+      "altitude_m": 3050.0,
+      "TAS_m_s": 160.0,
+      "python_trim": [
+        0.04958591868536902,
+        -0.020095599253992683,
+        0.17012579418304047
+      ],
+      "jsbsim_trim": [
+        0.049302205186587025,
+        -0.020078299936350335,
+        0.16979976420939913
+      ],
+      "python_poles": {
+        "longitudinal": [
+          [
+            -0.8458166373320452,
+            -0.6565677067109917
+          ],
+          [
+            -0.005677010072374758,
+            -0.05481878008147546
+          ],
+          [
+            -0.005677010072374758,
+            0.05481878008147546
+          ],
+          [
+            -0.8458166373320452,
+            0.6565677067109917
+          ]
+        ],
+        "lateral": [
+          [
+            -0.29056095852084896,
+            -2.828084886500672
+          ],
+          [
+            -2.190740530094788,
+            0.0
+          ],
+          [
+            -0.014828215586015851,
+            0.0
+          ],
+          [
+            -0.29056095852084896,
+            2.828084886500672
+          ]
+        ]
+      },
+      "jsbsim_poles": {
+        "longitudinal": [
+          [
+            -0.8458147536158065,
+            -0.6565679798019934
+          ],
+          [
+            -0.005685320827288471,
+            -0.05471723385139078
+          ],
+          [
+            -0.005685320827288471,
+            0.05471723385139078
+          ],
+          [
+            -0.8458147536158065,
+            0.6565679798019934
+          ]
+        ],
+        "lateral": [
+          [
+            -0.2908052514708871,
+            -2.8279521453815173
+          ],
+          [
+            -2.1903228819861815,
+            0.0
+          ],
+          [
+            -0.014778268205387187,
+            0.0
+          ],
+          [
+            -0.2908052514708871,
+            2.8279521453815173
+          ]
+        ]
+      },
+      "max_pole_relative_difference": {
+        "longitudinal": 0.0018520706516704708,
+        "lateral": 0.0033797857728997166
+      },
+      "responses": {
+        "stabilator": {
+          "q (deg/s)": {
+            "max_abs_error": 0.006185406897944834,
+            "jsbsim_peak": 0.47576650104461754
+          },
+          "theta (deg)": {
+            "max_abs_error": 0.002636673379978416,
+            "jsbsim_peak": 0.38022027164210465
+          }
+        },
+        "aileron": {
+          "p (deg/s)": {
+            "max_abs_error": 0.007728763721489285,
+            "jsbsim_peak": 0.3689387649297905
+          },
+          "phi (deg)": {
+            "max_abs_error": 0.0018172085625534073,
+            "jsbsim_peak": 0.2966589040687987
+          }
+        },
+        "rudder": {
+          "r (deg/s)": {
+            "max_abs_error": 0.004142656407939295,
+            "jsbsim_peak": 0.12145382111154684
+          },
+          "v (m/s)": {
+            "max_abs_error": 0.004669800478345074,
+            "jsbsim_peak": 0.15977646530155348
+          }
+        }
+      }
+    },
+    {
+      "altitude_m": 6000.0,
+      "TAS_m_s": 200.0,
+      "python_trim": [
+        0.040096714945993525,
+        -0.01837364261360734,
+        0.22631200296932028
+      ],
+      "jsbsim_trim": [
+        0.0397839387968824,
+        -0.018366003426313282,
+        0.22580845596991655
+      ],
+      "python_poles": {
+        "longitudinal": [
+          [
+            -0.7729091851524783,
+            -0.4423328624759414
+          ],
+          [
+            -0.0021371260732522147,
+            -0.10115285129419417
+          ],
+          [
+            -0.0021371260732522147,
+            0.10115285129419417
+          ],
+          [
+            -0.7729091851524783,
+            0.4423328624759414
+          ]
+        ],
+        "lateral": [
+          [
+            -0.25084605182166975,
+            -2.8069089051450065
+          ],
+          [
+            -2.043740509213612,
+            0.0
+          ],
+          [
+            -0.008862361658766624,
+            0.0
+          ],
+          [
+            -0.25084605182166975,
+            2.8069089051450065
+          ]
+        ]
+      },
+      "jsbsim_poles": {
+        "longitudinal": [
+          [
+            -0.772896880175725,
+            -0.44234805207961336
+          ],
+          [
+            -0.0021542398155890833,
+            -0.10092166458973718
+          ],
+          [
+            -0.0021542398155890833,
+            0.10092166458973718
+          ],
+          [
+            -0.772896880175725,
+            0.44234805207961336
+          ]
+        ],
+        "lateral": [
+          [
+            -0.2510629723551421,
+            -2.8067882076417328
+          ],
+          [
+            -2.043360799150995,
+            0.0
+          ],
+          [
+            -0.008824035768040377,
+            0.0
+          ],
+          [
+            -0.2510629723551421,
+            2.8067882076417328
+          ]
+        ]
+      },
+      "max_pole_relative_difference": {
+        "longitudinal": 0.002296498706233254,
+        "lateral": 0.004343351696857194
+      },
+      "responses": {
+        "stabilator": {
+          "q (deg/s)": {
+            "max_abs_error": 0.006704003569630079,
+            "jsbsim_peak": 0.579376163476414
+          },
+          "theta (deg)": {
+            "max_abs_error": 0.003084897288860633,
+            "jsbsim_peak": 0.46901216828980485
+          }
+        },
+        "aileron": {
+          "p (deg/s)": {
+            "max_abs_error": 0.008717789977990775,
+            "jsbsim_peak": 0.4658472141683886
+          },
+          "phi (deg)": {
+            "max_abs_error": 0.002512686084993193,
+            "jsbsim_peak": 0.37036221671414654
+          }
+        },
+        "rudder": {
+          "r (deg/s)": {
+            "max_abs_error": 0.0056449657949280835,
+            "jsbsim_peak": 0.15093459429819514
+          },
+          "v (m/s)": {
+            "max_abs_error": 0.007604537583242477,
+            "jsbsim_peak": 0.23506775103841518
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,997 @@
+{
+  "provenance": "Derived from the imported JSBSim educational models and built-in MB339. Not independent measured validation data.",
+  "configuration": "Clean, beta/p/q/r/alphadot=0; moments about loaded CG balanced using physical pitch/aileron/rudder; throttle=0; no propwash/BLC.",
+  "fit_definitions": {
+    "symmetric": "CD=a+k*CL^2",
+    "general_quadratic": "CD=a+b*CL+c*CL^2"
+  },
+  "fit_scope": "Only the initial rising-lift branch, with supported positive-lift samples at 0.1<=CL<=1.0. Actual interval and moment-trim constraints vary by model. No stall/max-performance assertion.",
+  "aircraft": {
+    "F16": {
+      "source": {
+        "path": "JSBSim/aircraft/f16/f16.xml",
+        "sha256": "78edd90534338204913c35ed50d7c222eecac1b83c454c73ad70bf6d4907ea2f",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/f16/f16.xml",
+        "fileheader": "<fileheader>\n  <author> Erik Hofman </author>\n  <license licenseName=\"GPL (General Public License)\" licenseURL=\"http://www.gnu.org/licenses/gpl.html\" />\n  <filecreationdate>2001-12-28</filecreationdate>\n  <version> $Revision: 1.95 $ </version>\n  <description> Models an F-16A Block-32 (Basic US configuration) </description>\n  <note>\n   This model was created using data that is, or has been, publically\n   available by means of technical reports, textbooks, image graphs or\n   published code. This aircraft description file is in no way related\n   to the manufacturer of the real aircraft.\n   Neither the name of (any of) the authors nor the names of (any of) the\n   manufacturers may be used to endorse or promote products derived from\n   this file.\n\n   The data is provided ''as is'' and any express or implied\n   warranties, including, but not limitted to the implied warranties of\n   merchantability and fitness for a particular purpose are disclaimed.\n  </note>\n  <reference refID=\"ISBN 0-7232-3458-2\" author=\"William Green\" title=\"General Dynamics F-16 Dash-1\" date=\"1987\" />\n  <reference refID=\"NASA TP-1538\" author=\"\" title=\"wind tunnel data\" date=\"12/1979\" />\n  <reference refID=\"None\" author=\"Richard Murray\" title=\"http://www.cds.caltech.edu/~murray/projects/afosr95-vehicles/models/f16/\" date=\"n/a\" />\n  <reference refID=\"H-1999\" author=\"NASA\" title=\"Dynamic ground effects flight test of an F-15 aircraft\" date=\"n/a\" />\n  <reference refID=\"H-2177\" author=\"NASA\" title=\"Dynamic ground effect for a Cranked Arrow Wing Airplane\" date=\"n/a\" />\n  <reference refID=\"None\" author=\"n/a\" title=\"http://www.codeonemagazine.com/archives/1991/articles/jul_91/july2a_91.html\" date=\"n/a\" />\n </fileheader>\n\n ",
+        "license": "GPL (General Public License); preserve original author/license notice when distributing derived data."
+      },
+      "mass_kg": 9357.61046409071,
+      "wing_area_m2": 27.870912,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10338549328302916,
+            0.8935625747508653
+          ],
+          "fit_points": 67,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.02022235889201313,
+                0.15244960200661464
+              ],
+              "rmse_CD": 0.001666648011668527,
+              "max_abs_CD_error": 0.004600606174749659,
+              "max_relative_CD_error": 0.10919892735385515
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.02501725868445277,
+                -0.023026820640370597,
+                0.17458809522033578
+              ],
+              "rmse_CD": 0.0012662249346596904,
+              "max_abs_CD_error": 0.003642982110496608,
+              "max_relative_CD_error": 0.08646898337416584
+            }
+          },
+          "best_sampled_L_over_D": 9.897712321406699,
+          "CL_at_best_sample": 0.41699563837475606,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "F16_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.1033854932830292,
+            0.8935625747508655
+          ],
+          "fit_points": 67,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.020222358892013136,
+                0.15244960200661462
+              ],
+              "rmse_CD": 0.0016666480116685313,
+              "max_abs_CD_error": 0.004600606174749673,
+              "max_relative_CD_error": 0.10919892735385543
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.02501725868445279,
+                -0.023026820640370593,
+                0.1745880952203357
+              ],
+              "rmse_CD": 0.0012662249346596917,
+              "max_abs_CD_error": 0.0036429821104966217,
+              "max_relative_CD_error": 0.08646898337416613
+            }
+          },
+          "best_sampled_L_over_D": 9.897712321406699,
+          "CL_at_best_sample": 0.4169956383747563,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "F16_M0.60.csv"
+        }
+      ]
+    },
+    "F4N": {
+      "source": {
+        "path": "JSBSim/aircraft/F4N/F4N.xml",
+        "sha256": "7c90297faa2b8eb6d2e21e646c96aff4dce1f8b7bc2b1fa047d05d834e562a4a",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/F4N/F4N.xml",
+        "fileheader": "<fileheader>\n  <author> Aeromatic v 0.9 </author>\n   <author> David Culp </author>\n  <filecreationdate>2007-01-16</filecreationdate>\n  <version> 0.0 </version>\n  <description> Models a F4N. </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n </fileheader>\n\n\n\n ",
+        "engines": [
+          {
+            "file": "JSBSim/aircraft/F4N/Engines/J79-GE-11A.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10000.0,
+            "rated_power_hp": null,
+            "sha256": "96a5294da25a7b6b882fd77878c2da73c7802c22850f9ef7e3e4ab582d3bcd22"
+          },
+          {
+            "file": "JSBSim/aircraft/F4N/Engines/J79-GE-11A.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10000.0,
+            "rated_power_hp": null,
+            "sha256": "96a5294da25a7b6b882fd77878c2da73c7802c22850f9ef7e3e4ab582d3bcd22"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 18597.286913607324,
+      "wing_area_m2": 49.2386112,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10253209544862701,
+            0.8314978675434594
+          ],
+          "fit_points": 65,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.02318042968363345,
+                0.15856756506700728
+              ],
+              "rmse_CD": 0.0007877176361858463,
+              "max_abs_CD_error": 0.0019161486502786498,
+              "max_relative_CD_error": 0.0835604933302268
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.019577206381850013,
+                0.018390778295419137,
+                0.13966678777270994
+              ],
+              "rmse_CD": 5.978166463955405e-08,
+              "max_abs_CD_error": 1.5686925305957722e-07,
+              "max_relative_CD_error": 5.681576477362898e-06
+            }
+          },
+          "best_sampled_L_over_D": 8.131928794722848,
+          "CL_at_best_sample": 0.3756971428579358,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "F4N_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10243576552422849,
+            0.829041796277292
+          ],
+          "fit_points": 65,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.023258094415409103,
+                0.1593212435590333
+              ],
+              "rmse_CD": 0.0008152173199662028,
+              "max_abs_CD_error": 0.001982859841842797,
+              "max_relative_CD_error": 0.08641039418348213
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.019524781759238913,
+                0.019103710291140615,
+                0.13963297777113404
+              ],
+              "rmse_CD": 6.437766941892885e-08,
+              "max_abs_CD_error": 1.6893543414164824e-07,
+              "max_relative_CD_error": 6.113806589109057e-06
+            }
+          },
+          "best_sampled_L_over_D": 8.095081668767337,
+          "CL_at_best_sample": 0.37469801022716276,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "F4N_M0.60.csv"
+        }
+      ]
+    },
+    "DHC6": {
+      "source": {
+        "path": "JSBSim/aircraft/DHC6/DHC6.xml",
+        "sha256": "ea870e4866aef6be46e6ab8e139c26b398a2ebd220f293b8bd97a6c36fb08ec6",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/DHC6/DHC6.xml",
+        "fileheader": "<fileheader>\n        <author> Erik Hofman </author>\n        <filecreationdate>2003-01-01</filecreationdate>\n        <version> $Id: DHC6.xml,v 1.24 2016/11/29 17:38:48 ehofman Exp $ </version>\n        <description> DeHavilland DHC-6 </description>\n      <reference title=\"http://www.aoc.noaa.gov/aircraft_otter.htm\" />\n      <reference title=\"Smart Icing Systems Aerodynamics group UIUC            https://gitorious.org/fg/fgdata/source/73c7e296676c55a4d1db43b49c3fcb938e991177:Aircraft-uiuc/TwinOtter\" />\n      <reference title=\"Current Methods for Modeling and Simulating Icing Effects on Aircraft Performance, Stability and Control            http://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20090005992_2009004916.pdf\" />\n      <reference title=\"Simulation Model Development for Icing Effects Flight Training         http://www.bihrle.aero/pdfs/aiaa2002-01-1527.pdf\" />\n      <reference title=\"performance data of the DHC-6-300         http://www.caamsllc.com/Performance%20Data/DHC-6-300.pdf\" />\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer.\n      </note>\n    </fileheader>\n\n    ",
+        "engines": [
+          {
+            "file": "JSBSim/aircraft/DHC6/Engines/PT6A-27.xml",
+            "type": "turboprop_engine",
+            "reference_thrust_lbf": 1523.2,
+            "rated_power_hp": 680.0,
+            "sha256": "39c4b130cf25b9422d6cdfb5a6ada06f8aa91cb62034dc55f1876ce3bf5996d4"
+          },
+          {
+            "file": "JSBSim/aircraft/DHC6/Engines/PT6A-27.xml",
+            "type": "turboprop_engine",
+            "reference_thrust_lbf": 1523.2,
+            "rated_power_hp": 680.0,
+            "sha256": "39c4b130cf25b9422d6cdfb5a6ada06f8aa91cb62034dc55f1876ce3bf5996d4"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 4587.723885405054,
+      "wing_area_m2": 39.251534400000004,
+      "curves": [
+        {
+          "pre_peak_last_index": 79,
+          "post_peak_samples_excluded": 11,
+          "fit_CL_interval": [
+            0.12417635280672362,
+            0.9919474049747219
+          ],
+          "fit_points": 76,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.051006302108062396,
+                0.04533429872563878
+              ],
+              "rmse_CD": 0.0021203776083305237,
+              "max_abs_CD_error": 0.004521355948698312,
+              "max_relative_CD_error": 0.08041296677146743
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.06297919828158792,
+                -0.04649820316172901,
+                0.08387400878772731
+              ],
+              "rmse_CD": 0.0007258399526461498,
+              "max_abs_CD_error": 0.002271836277987195,
+              "max_relative_CD_error": 0.04040493542309872
+            }
+          },
+          "best_sampled_L_over_D": 10.091373983783367,
+          "CL_at_best_sample": 0.9919474049747219,
+          "best_sample_at_interval_edge": true,
+          "mach": 0.18,
+          "altitude_m": 1500.0,
+          "data_file": "DHC6_M0.18.csv"
+        },
+        {
+          "pre_peak_last_index": 79,
+          "post_peak_samples_excluded": 11,
+          "fit_CL_interval": [
+            0.12417635280672358,
+            0.9919474049747221
+          ],
+          "fit_points": 76,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.0510063021080624,
+                0.04533429872563875
+              ],
+              "rmse_CD": 0.0021203776083305232,
+              "max_abs_CD_error": 0.004521355948698305,
+              "max_relative_CD_error": 0.08041296677146731
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.06297919828158785,
+                -0.046498203161728945,
+                0.08387400878772727
+              ],
+              "rmse_CD": 0.0007258399526461497,
+              "max_abs_CD_error": 0.0022718362779871396,
+              "max_relative_CD_error": 0.04040493542309773
+            }
+          },
+          "best_sampled_L_over_D": 10.091373983783368,
+          "CL_at_best_sample": 0.9919474049747221,
+          "best_sample_at_interval_edge": true,
+          "mach": 0.25,
+          "altitude_m": 1500.0,
+          "data_file": "DHC6_M0.25.csv"
+        }
+      ]
+    },
+    "C130": {
+      "source": {
+        "path": "JSBSim/aircraft/C130/C130.xml",
+        "sha256": "88c2cd5a3da01fdd3390c6337e46ab22d84b10e6c1cbb15166e7a1bfcdedcee1",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/C130/C130.xml",
+        "fileheader": "<fileheader>\n      <author> Unknown </author>\n      <filecreationdate>2004-01-01</filecreationdate>\n      <version> $Id: C130.xml,v 1.12 2012/12/22 15:22:18 jberndt Exp $ </version>\n      <description> Models a Lockheed C-130 Hercules. </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n    </fileheader>\n\n    ",
+        "engines": [
+          {
+            "file": "JSBSim/engine/t56.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10080.0,
+            "rated_power_hp": null,
+            "sha256": "ca7796081ab35e5e3d764149a73adb74e3c4b9e0c65ee14a54714e360b0109b1"
+          },
+          {
+            "file": "JSBSim/engine/t56.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10080.0,
+            "rated_power_hp": null,
+            "sha256": "ca7796081ab35e5e3d764149a73adb74e3c4b9e0c65ee14a54714e360b0109b1"
+          },
+          {
+            "file": "JSBSim/engine/t56.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10080.0,
+            "rated_power_hp": null,
+            "sha256": "ca7796081ab35e5e3d764149a73adb74e3c4b9e0c65ee14a54714e360b0109b1"
+          },
+          {
+            "file": "JSBSim/engine/t56.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 10080.0,
+            "rated_power_hp": null,
+            "sha256": "ca7796081ab35e5e3d764149a73adb74e3c4b9e0c65ee14a54714e360b0109b1"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 49832.110673556446,
+      "wing_area_m2": 285.2290553472,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11233457519003058,
+            0.99784168229533
+          ],
+          "fit_points": 57,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.02591852199593457,
+                0.057609491415000554
+              ],
+              "rmse_CD": 0.0008612711450379177,
+              "max_abs_CD_error": 0.0019359636642190606,
+              "max_relative_CD_error": 0.06897970754171703
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.024737289083672582,
+                0.005106629266213829,
+                0.053207436333847134
+              ],
+              "rmse_CD": 0.000817229549904595,
+              "max_abs_CD_error": 0.0025990953302394565,
+              "max_relative_CD_error": 0.0909363989107729
+            }
+          },
+          "best_sampled_L_over_D": 12.74126553523122,
+          "CL_at_best_sample": 0.6986385884760148,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.18,
+          "altitude_m": 1500.0,
+          "data_file": "C130_M0.18.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11242193511988252,
+            0.9973956068314347
+          ],
+          "fit_points": 57,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.025919295666750997,
+                0.05770623904453233
+              ],
+              "rmse_CD": 0.0008643085991314819,
+              "max_abs_CD_error": 0.0019488898256615622,
+              "max_relative_CD_error": 0.06909468753203449
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.024742662113324657,
+                0.005087786722402226,
+                0.0533189368541752
+              ],
+              "rmse_CD": 0.0008208401052509886,
+              "max_abs_CD_error": 0.002608994309162286,
+              "max_relative_CD_error": 0.09123149829037114
+            }
+          },
+          "best_sampled_L_over_D": 12.729832456219478,
+          "CL_at_best_sample": 0.698391204535908,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.25,
+          "altitude_m": 1500.0,
+          "data_file": "C130_M0.25.csv"
+        }
+      ]
+    },
+    "MD11": {
+      "source": {
+        "path": "JSBSim/aircraft/MD11/MD11.xml",
+        "sha256": "8addf6e948beaa287813107175cbaa31a50cd96cb9f63805c9e225906b8bffc2",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/MD11/MD11.xml",
+        "fileheader": "<fileheader>\n        <author> Unknown </author>\n        <filecreationdate>2003-01-01</filecreationdate>\n        <version> $Revision: 1.10 $ </version>\n        <description> McDonnell Douglas MD-11 </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n    </fileheader>\n\n    ",
+        "engines": [
+          {
+            "file": "JSBSim/engine/CF6-80C2.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 60200.0,
+            "rated_power_hp": null,
+            "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+          },
+          {
+            "file": "JSBSim/engine/CF6-80C2.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 60200.0,
+            "rated_power_hp": null,
+            "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+          },
+          {
+            "file": "JSBSim/engine/CF6-80C2.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 60200.0,
+            "rated_power_hp": null,
+            "sha256": "b784c040a13da2fa728101588ff51f0bd0d8b349c562d5e98c35695866387a55"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 180531.212266679,
+      "wing_area_m2": 338.91028992,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10120253147112757,
+            0.9988164269802188
+          ],
+          "fit_points": 65,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.020221318008445472,
+                0.0641951584736243
+              ],
+              "rmse_CD": 0.0009359084381165315,
+              "max_abs_CD_error": 0.0018597129179435505,
+              "max_relative_CD_error": 0.08796281227018858
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.017872823608485557,
+                0.010328251922299298,
+                0.05522743671264073
+              ],
+              "rmse_CD": 0.0007443902339525166,
+              "max_abs_CD_error": 0.0027543060488361658,
+              "max_relative_CD_error": 0.12385576953500009
+            }
+          },
+          "best_sampled_L_over_D": 13.548074440568866,
+          "CL_at_best_sample": 0.5522700869268417,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "MD11_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10158301212191512,
+            0.9962275041167503
+          ],
+          "fit_points": 65,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.02023564178883182,
+                0.06507185200956454
+              ],
+              "rmse_CD": 0.0009582705425020009,
+              "max_abs_CD_error": 0.0019163127529103242,
+              "max_relative_CD_error": 0.0889754187845944
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.017872946808827415,
+                0.010405274412202507,
+                0.0560185333796184
+              ],
+              "rmse_CD": 0.0007711338272368876,
+              "max_abs_CD_error": 0.0028416819694229087,
+              "max_relative_CD_error": 0.1271463751750542
+            }
+          },
+          "best_sampled_L_over_D": 13.449239814157327,
+          "CL_at_best_sample": 0.551313032535058,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "MD11_M0.60.csv"
+        }
+      ]
+    },
+    "B747": {
+      "source": {
+        "path": "JSBSim/aircraft/B747/B747.xml",
+        "sha256": "da5c74608dc7a53402270efa150083316d87018726ea25c66a2f30be05e484a9",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/B747/B747.xml",
+        "fileheader": "<fileheader>\n      <author> Unknown </author>\n      <license licenseName=\"GPL (General Public License)\" licenseURL=\"http://www.gnu.org/licenses/gpl.html\" />\n      <filecreationdate>2002-01-01</filecreationdate>\n      <version> $Id: B747.xml,v 1.25 2012/12/22 15:22:17 jberndt Exp $ </version>\n      <description> Boeing 747 </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n    </fileheader>\n\n    ",
+        "engines": [
+          {
+            "file": "JSBSim/engine/GE-CF6-80C2-B1F.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 58000.0,
+            "rated_power_hp": null,
+            "sha256": "4b63dde10ba1cccd518068162eb05681ee4ba7b939bf13ed2362dd5a5d596942"
+          },
+          {
+            "file": "JSBSim/engine/GE-CF6-80C2-B1F.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 58000.0,
+            "rated_power_hp": null,
+            "sha256": "4b63dde10ba1cccd518068162eb05681ee4ba7b939bf13ed2362dd5a5d596942"
+          },
+          {
+            "file": "JSBSim/engine/GE-CF6-80C2-B1F.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 58000.0,
+            "rated_power_hp": null,
+            "sha256": "4b63dde10ba1cccd518068162eb05681ee4ba7b939bf13ed2362dd5a5d596942"
+          },
+          {
+            "file": "JSBSim/engine/GE-CF6-80C2-B1F.xml",
+            "type": "turbine_engine",
+            "reference_thrust_lbf": 58000.0,
+            "rated_power_hp": null,
+            "sha256": "4b63dde10ba1cccd518068162eb05681ee4ba7b939bf13ed2362dd5a5d596942"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 249973.84447597974,
+      "wing_area_m2": 524.71636992,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11149263937338375,
+            0.9887075729266055
+          ],
+          "fit_points": 65,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.01994534920609418,
+                0.06929226402081494
+              ],
+              "rmse_CD": 0.00143298700219826,
+              "max_abs_CD_error": 0.0027188383283370393,
+              "max_relative_CD_error": 0.12501504530440888
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.013895934293790303,
+                0.026387996345736416,
+                0.04632299331971841
+              ],
+              "rmse_CD": 0.0003634904113587141,
+              "max_abs_CD_error": 0.0015554773877733755,
+              "max_relative_CD_error": 0.08199971639838934
+            }
+          },
+          "best_sampled_L_over_D": 12.921803214948953,
+          "CL_at_best_sample": 0.5368868469413854,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "B747_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11144500597717992,
+            0.9974500945167651
+          ],
+          "fit_points": 66,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.020209482249661372,
+                0.07055696955749531
+              ],
+              "rmse_CD": 0.0015432484614354577,
+              "max_abs_CD_error": 0.0029158764354716288,
+              "max_relative_CD_error": 0.1325464551327533
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.01369212090835221,
+                0.02822672755604607,
+                0.04618357271551325
+              ],
+              "rmse_CD": 0.00036318900119983974,
+              "max_abs_CD_error": 0.001570507005813862,
+              "max_relative_CD_error": 0.08273684074492034
+            }
+          },
+          "best_sampled_L_over_D": 12.696359722921963,
+          "CL_at_best_sample": 0.5344974371888419,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "B747_M0.60.csv"
+        }
+      ]
+    },
+    "T38": {
+      "source": {
+        "path": "JSBSim/aircraft/T38/T38.xml",
+        "sha256": "3cb59fc46cef473b8b89c591651faf67f1e05954cb98db297d121fc8e58368b0",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/T38/T38.xml",
+        "fileheader": "<fileheader>\n     <author>Aeromatic v 0.8, DPC</author>\n     <filecreationdate>2004-01-01</filecreationdate>\n     <version>$Revision: 1.26 $</version>\n     <description>Models a Northrop T-38</description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n </fileheader>\n\n\n\n    ",
+        "quality": "Educational Aeromatic/public-data/estimated model; source does not claim flight-test validation. Executable tables take precedence over header summary."
+      },
+      "mass_kg": 5204.518781627572,
+      "wing_area_m2": 15.7935168,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10246742804082494,
+            0.6107330805551776
+          ],
+          "fit_points": 56,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.020083050603629957,
+                0.1379191974489138
+              ],
+              "rmse_CD": 0.0007420023965412933,
+              "max_abs_CD_error": 0.0017804314616418487,
+              "max_relative_CD_error": 0.09014517894201496
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.01592011795849585,
+                0.02700043201012032,
+                0.10135319587720441
+              ],
+              "rmse_CD": 9.72511449772475e-08,
+              "max_abs_CD_error": 2.3620816272731937e-07,
+              "max_relative_CD_error": 1.1959475866025836e-05
+            }
+          },
+          "best_sampled_L_over_D": 9.316212925478554,
+          "CL_at_best_sample": 0.398605878713564,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "T38_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10246742804082495,
+            0.6107330805551776
+          ],
+          "fit_points": 56,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.020083050603629964,
+                0.13791919744891373
+              ],
+              "rmse_CD": 0.0007420023965412927,
+              "max_abs_CD_error": 0.0017804314616418557,
+              "max_relative_CD_error": 0.09014517894201532
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.01592011795849583,
+                0.02700043201012037,
+                0.10135319587720444
+              ],
+              "rmse_CD": 9.725114497855114e-08,
+              "max_abs_CD_error": 2.3620816271691103e-07,
+              "max_relative_CD_error": 1.195947586549885e-05
+            }
+          },
+          "best_sampled_L_over_D": 9.31621292547855,
+          "CL_at_best_sample": 0.3986058787135642,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "T38_M0.60.csv"
+        }
+      ]
+    },
+    "MB339": {
+      "source": "Built-in MB339 geometry/handbook model; drag calibration includes user CFD intercept.",
+      "mass_kg": 4400.0,
+      "wing_area_m2": 19.3,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11381701867817959,
+            0.9890342215556782
+          ],
+          "fit_points": 49,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.023539771205896932,
+                0.0601681312361076
+              ],
+              "rmse_CD": 1.4296307294595435e-17,
+              "max_abs_CD_error": 2.7755575615628914e-17,
+              "max_relative_CD_error": 4.427092544690902e-16
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.023539771205896953,
+                -8.30888546110923e-17,
+                0.06016813123610764
+              ],
+              "rmse_CD": 6.366550431026428e-18,
+              "max_abs_CD_error": 1.734723475976807e-17,
+              "max_relative_CD_error": 7.133141309719299e-16
+            }
+          },
+          "best_sampled_L_over_D": 13.285714611474907,
+          "CL_at_best_sample": 0.6243603870233871,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.4,
+          "altitude_m": 3050.0,
+          "data_file": "MB339_M0.40.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10450324054092464,
+            0.9808746488515242
+          ],
+          "fit_points": 45,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.023539771205896943,
+                0.06016813123610755
+              ],
+              "rmse_CD": 9.208388328423662e-18,
+              "max_abs_CD_error": 1.3877787807814457e-17,
+              "max_relative_CD_error": 5.735366527657813e-16
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.023539771205896943,
+                -4.1703316280874647e-17,
+                0.060168131236107585
+              ],
+              "rmse_CD": 9.785781352516223e-18,
+              "max_abs_CD_error": 2.7755575615628914e-17,
+              "max_relative_CD_error": 4.3015248957433597e-16
+            }
+          },
+          "best_sampled_L_over_D": 13.28556928685675,
+          "CL_at_best_sample": 0.6223590727244609,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.6,
+          "altitude_m": 3050.0,
+          "data_file": "MB339_M0.60.csv"
+        }
+      ]
+    },
+    "P51": {
+      "source": {
+        "path": "JSBSim/aircraft/p51d/p51d.xml",
+        "sha256": "cb6835a38fe40db873b2f77d298cbc01700aefc86b19b3c7eda68be726e89da0",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/p51d/p51d.xml",
+        "fileheader": "<fileheader>\n        <author> Aeromatic / Jon Berndt / DATCOM / Hal V. Engel</author>\n        <filecreationdate>2001-01-01</filecreationdate>\n        <version> $Revision: 1.23 $ </version>\n        <description> Advanced model of P-51D fighter (Beta) </description>\n      <note>\n        This model was created using publicly available data, publicly available\n        technical reports, textbooks, and guesses. It contains no proprietary or\n        restricted data. If this model has been validated at all, it would be\n        only to the extent that it seems to \"fly right\", and that it possibly\n        complies with published, publicly known, performance data (maximum speed,\n        endurance, etc.). Thus, this model is meant for educational and entertainment\n        purposes only.\n\n        This simulation model is not endorsed by the manufacturer. This model is not\n        to be sold.\n      </note>\n    </fileheader>\n\n    ",
+        "engines": [
+          {
+            "file": "JSBSim/aircraft/p51d/Engines/Packard-V-1650-7.xml",
+            "type": "piston_engine",
+            "reference_thrust_lbf": 0.0,
+            "rated_power_hp": 1700.0,
+            "sha256": "155593a64beef584c531cb64b3b2c74e16b6ffa87130f2d67fe48229af0ec593"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 3672.7373692555734,
+      "wing_area_m2": 21.8322144,
+      "curves": [
+        {
+          "pre_peak_last_index": 79,
+          "post_peak_samples_excluded": 11,
+          "fit_CL_interval": [
+            0.102064311776359,
+            0.9967193179935879
+          ],
+          "fit_points": 46,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.017288066463832283,
+                0.02624569492440048
+              ],
+              "rmse_CD": 0.0012253146735652324,
+              "max_abs_CD_error": 0.0025690947548732967,
+              "max_relative_CD_error": 0.12762158656749248
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.02216311955617848,
+                -0.0218230448230448,
+                0.04519332337440139
+              ],
+              "rmse_CD": 0.00011055315896133828,
+              "max_abs_CD_error": 0.00027598407685674314,
+              "max_relative_CD_error": 0.013709702878420847
+            }
+          },
+          "best_sampled_L_over_D": 24.07513855367608,
+          "CL_at_best_sample": 0.6841296632075269,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.18,
+          "altitude_m": 1500.0,
+          "data_file": "P51_M0.18.csv"
+        },
+        {
+          "pre_peak_last_index": 79,
+          "post_peak_samples_excluded": 11,
+          "fit_CL_interval": [
+            0.1017368119865853,
+            0.9961207016972325
+          ],
+          "fit_points": 46,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.017359369634557243,
+                0.026305744665816363
+              ],
+              "rmse_CD": 0.0012198429253370735,
+              "max_abs_CD_error": 0.002555402511082317,
+              "max_relative_CD_error": 0.12658624936316895
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.022205908170805453,
+                -0.02171964172310867,
+                0.04517886429638802
+              ],
+              "rmse_CD": 0.00011049862110740737,
+              "max_abs_CD_error": 0.00027679285821644375,
+              "max_relative_CD_error": 0.013711409306430916
+            }
+          },
+          "best_sampled_L_over_D": 23.98488682893344,
+          "CL_at_best_sample": 0.6835974692466609,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.25,
+          "altitude_m": 1500.0,
+          "data_file": "P51_M0.25.csv"
+        }
+      ]
+    },
+    "PC7": {
+      "source": {
+        "path": "JSBSim/aircraft/pc7/pc7.xml",
+        "sha256": "3dc90c1be908206d3aef87e706fb2cf053850ffc12b9fc4d83e0f52428755038",
+        "jsbsim_version": "1.3.1",
+        "upstream": "https://github.com/JSBSim-Team/jsbsim/blob/master/aircraft/pc7/pc7.xml",
+        "fileheader": "<fileheader>\n  <author> Aeromatic v 3.3.0 </author>\n  <filecreationdate>2016-06-06</filecreationdate>\n  <version>$Revision: 1.18 $</version>\n  <description> Models a PC-7. </description>\n  <note>\n    This model was created using publicly available data, publicly available\n    technical reports, textbooks, and guesses. It contains no proprietary or\n    restricted data. If this model has been validated at all, it would be\n    only to the extent that it seems to \"fly right\", and that it possibly\n    complies with published, publicly known, performance data (maximum speed,\n    endurance, etc.). Thus, this model is meant for educational and\n    entertainment purposes only.\n\n    This simulation model is not endorsed by the manufacturer.\n  </note>\n </fileheader>\n\n\n\n ",
+        "engines": [
+          {
+            "file": "JSBSim/aircraft/pc7/Engines/PT6A.xml",
+            "type": "turboprop_engine",
+            "reference_thrust_lbf": 1231.6,
+            "rated_power_hp": 549.8,
+            "sha256": "830782772d904c8808229f142cc008d931d74d70f40e566bf35201f9b8e9f704"
+          }
+        ],
+        "quality": "Source model status and educational/estimated-data qualifications are retained in the original fileheader."
+      },
+      "mass_kg": 2015.342623591251,
+      "wing_area_m2": 16.5999151872,
+      "curves": [
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.10973640521433332,
+            0.9915975610337995
+          ],
+          "fit_points": 57,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.023045213719392006,
+                0.07805160840435764
+              ],
+              "rmse_CD": 0.004194714001274827,
+              "max_abs_CD_error": 0.010990635713805031,
+              "max_relative_CD_error": 0.31423585652689684
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.03809257694550951,
+                -0.06592342686286032,
+                0.13540372282731222
+              ],
+              "rmse_CD": 0.002286349992522327,
+              "max_abs_CD_error": 0.005225969735231175,
+              "max_relative_CD_error": 0.18809659951350977
+            }
+          },
+          "best_sampled_L_over_D": 14.066132292818146,
+          "CL_at_best_sample": 0.39080547890896794,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.18,
+          "altitude_m": 1500.0,
+          "data_file": "PC7_M0.18.csv"
+        },
+        {
+          "pre_peak_last_index": 90,
+          "post_peak_samples_excluded": 0,
+          "fit_CL_interval": [
+            0.11023995309099612,
+            0.9905867972645699
+          ],
+          "fit_points": 57,
+          "fits": {
+            "symmetric": {
+              "coefficients": [
+                0.02305429479339891,
+                0.07821798822562533
+              ],
+              "rmse_CD": 0.004216679504251194,
+              "max_abs_CD_error": 0.011046052207960302,
+              "max_relative_CD_error": 0.3151430192050949
+            },
+            "general_quadratic": {
+              "coefficients": [
+                0.03823220367652095,
+                -0.06649283246710448,
+                0.1360978896081424
+              ],
+              "rmse_CD": 0.002295876146735149,
+              "max_abs_CD_error": 0.00524583567852778,
+              "max_relative_CD_error": 0.1887831655439656
+            }
+          },
+          "best_sampled_L_over_D": 14.064855983991363,
+          "CL_at_best_sample": 0.3908289339336976,
+          "best_sample_at_interval_edge": false,
+          "mach": 0.25,
+          "altitude_m": 1500.0,
+          "data_file": "PC7_M0.25.csv"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "format": "flightv2.project_pairings",
+  "version": 1,
+  "pairings": [
+    {
+      "members": [
+        "F16",
+        "F4N"
+      ]
+    },
+    {
+      "members": [
+        "DHC6",
+        "C130"
+      ]
+    },
+    {
+      "members": [
+        "MD11",
+        "B747"
+      ]
+    },
+    {
+      "members": [
+        "P51",
+        "PC7"
+      ]
+    }
+  ],
+  "demonstration_pairings": [
+    {
+      "members": [
+        "T38",
+        "MB339"
+      ],
+      "purpose": "class demonstration"
+    }
+  ],
+  "demonstration_inputs": {
+    "T38": {
+      "kind": "json",
+      "path": "aircraft/t38_jsbsim.json"
+    },
+    "MB339": {
+      "kind": "built_in",
+      "ACtype": "MB339"
+    }
+  },
+  "demonstration_conditions": {
+    "altitude_m": 3050.0,
+    "TAS_m_s": 130.0
+  },
+  "inputs": {
+    "F16": "aircraft/f16_jsbsim.json",
+    "F4N": "aircraft/f4n_jsbsim.json",
+    "DHC6": "aircraft/dhc6_jsbsim.json",
+    "C130": "aircraft/c130_jsbsim.json",
+    "MD11": "aircraft/md11_jsbsim.json",
+    "B747": "aircraft/b747_jsbsim.json",
+    "P51": "aircraft/p51_jsbsim.json",
+    "PC7": "aircraft/pc7_jsbsim.json"
+  },
+  "conditions": {
+    "F16": [
+      [
+        3050.0,
+        160.0
+      ],
+      [
+        6000.0,
+        200.0
+      ]
+    ],
+    "F4N": [
+      [
+        3050.0,
+        160.0
+      ],
+      [
+        6000.0,
+        200.0
+      ]
+    ],
+    "DHC6": [
+      [
+        1500.0,
+        65.0
+      ],
+      [
+        3000.0,
+        75.0
+      ]
+    ],
+    "C130": [
+      [
+        1500.0,
+        100.0
+      ],
+      [
+        3000.0,
+        120.0
+      ]
+    ],
+    "MD11": [
+      [
+        3050.0,
+        170.0
+      ],
+      [
+        6000.0,
+        210.0
+      ]
+    ],
+    "B747": [
+      [
+        3050.0,
+        170.0
+      ],
+      [
+        6000.0,
+        210.0
+      ]
+    ],
+    "P51": [
+      [
+        1500.0,
+        100.0
+      ],
+      [
+        3000.0,
+        120.0
+      ]
+    ],
+    "PC7": [
+      [
+        1500.0,
+        75.0
+      ],
+      [
+        3000.0,
+        85.0
+      ]
+    ]
+  },
+  "checks": {
+    "P51": "benchmarks/results/project_pairings/P51_checks.json",
+    "PC7": "benchmarks/results/project_pairings/PC7_checks.json",
+    "F4N": "benchmarks/results/project_pairings/F4N_checks.json",
+    "DHC6": "benchmarks/results/project_pairings/DHC6_checks.json",
+    "C130": "benchmarks/results/project_pairings/C130_checks.json",
+    "MD11": "benchmarks/results/project_pairings/MD11_checks.json",
+    "B747": "benchmarks/results/project_pairings/B747_checks.json"
+  },
+  "F16_existing_comparison": "benchmarks/results/f16_jsbsim/comparison.json",
+  "scope": "Project pairings; each imported aircraft checked on its own source data and flight conditions. Paired aircraft need not have matching dynamics."
+}

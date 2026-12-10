@@ -1,0 +1,20 @@
+# Python bytecode & cache (like your __pycache__ folder)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables / secrets
+.env
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

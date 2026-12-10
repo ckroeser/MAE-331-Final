@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flightv2"
+version = "1.0.0"
+description = "Python port of the FLIGHTv2 aircraft flight dynamics simulator"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "scipy>=1.11.4", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+notebooks = ["notebook>=7", "ipykernel>=6", "ipython>=8"]
+benchmarks = ["jsbsim"]
+
+[project.scripts]
+flightv2 = "flightv2.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["flightv2", "flightv2.*"]

@@ -1,0 +1,1150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fdm_config name="MB339_python" version="2.0" release="BETA">
+  <fileheader>
+    <author>flightv2 teaching benchmark</author>
+    <description>Export of estimated MB339 Mach tables. Matched data for simulator comparison; not a validated aircraft model.</description>
+  </fileheader>
+  <metrics>
+    <wingarea unit="M2">19.3</wingarea>
+    <wingspan unit="M">10.86</wingspan>
+    <chord unit="M">1.8859698575562824</chord>
+    <location name="AERORP" unit="M">
+      <x>0</x>
+      <y>0</y>
+      <z>0</z>
+    </location>
+    <location name="EYEPOINT" unit="M">
+      <x>0</x>
+      <y>0</y>
+      <z>0</z>
+    </location>
+    <location name="VRP" unit="M">
+      <x>0</x>
+      <y>0</y>
+      <z>0</z>
+    </location>
+  </metrics>
+  <mass_balance negated_crossproduct_inertia="false">
+    <ixx unit="SLUG*FT2">22046.184195146743</ixx>
+    <iyy unit="SLUG*FT2">37530.810252677293</iyy>
+    <izz unit="SLUG*FT2">55829.787007287778</izz>
+    <ixz unit="SLUG*FT2">1116.5957401457556</ixz>
+    <ixy>0</ixy>
+    <iyz>0</iyz>
+    <emptywt unit="LBS">9700.3395361346138</emptywt>
+    <location name="CG" unit="M">
+      <x>0</x>
+      <y>0</y>
+      <z>0</z>
+    </location>
+  </mass_balance>
+  <ground_reactions />
+  <external_reactions>
+    <property value="0">mb339/elevator-rad</property>
+    <property value="0">mb339/aileron-rad</property>
+    <property value="0">mb339/rudder-rad</property>
+    <property value="0">mb339/throttle</property>
+    <property value="0">mb339/spoiler-rad</property>
+    <property value="0">mb339/flap-rad</property>
+    <property value="0">mb339/pitch-trim-rad</property>
+    <force name="matched_thrust" frame="BODY">
+      <function>
+        <product>
+          <property>mb339/throttle</property>
+          <value>4001.599187174847</value>
+          <pow>
+            <product>
+              <property>atmosphere/rho-slugs_ft3</property>
+              <value>420.71740276995587</value>
+            </product>
+            <value>0.69999999999999996</value>
+          </pow>
+          <difference>
+            <value>1</value>
+            <exp>
+              <quotient>
+                <difference>
+                  <product>
+                    <property>position/h-sl-ft</property>
+                    <value>0.30480000000000002</value>
+                  </product>
+                  <value>17000</value>
+                </difference>
+                <value>2000</value>
+              </quotient>
+            </exp>
+          </difference>
+        </product>
+      </function>
+      <location unit="M">
+        <x>0</x>
+        <y>0</y>
+        <z>0</z>
+      </location>
+      <direction>
+        <x>1</x>
+        <y>0</y>
+        <z>0</z>
+      </direction>
+    </force>
+  </external_reactions>
+  <propulsion />
+  <flight_control name="Physical surface angles; ideal actuators" />
+  <aerodynamics>
+    <function name="aero/mb339/CLTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.080000000000000002
+0.10000000000000001 0.080277161796047228
+0.20000000000000001 0.081128147475782439
+0.29999999999999999 0.082615591743962269
+0.40000000000000002 0.084859536704128283
+0.5 0.088069013255672512
+0.55000000000000004 0.090140855645693088
+0.59999999999999998 0.092610268886060776
+0.65000000000000002 0.095573237124137927
+0.69999999999999996 0.09916718909920258
+0.75 0.1035970599203427
+0.80000000000000004 0.10918534882024382
+0.84999999999999998 0.11647827325666939
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CLAlphaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 5.3856349119136286
+0.10000000000000001 5.4042935649766362
+0.20000000000000001 5.4615822923056427
+0.29999999999999999 5.5617176895585825
+0.40000000000000002 5.7127810435321154
+0.5 5.9288444055941749
+0.55000000000000004 6.0683217394401421
+0.59999999999999998 6.2345637164309666
+0.65000000000000002 6.4340320312544614
+0.69999999999999996 6.6759784466125751
+0.75 6.9741992834825721
+0.80000000000000004 7.350405330947158
+0.84999999999999998 7.8413681866316773
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CLqHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 3.8357284408732033
+0.10000000000000001 3.849017408170976
+0.20000000000000001 3.8898192828526779
+0.29999999999999999 3.9611371863985689
+0.40000000000000002 4.0687267301918544
+0.5 4.2226102363052771
+0.55000000000000004 4.3219480460603856
+0.59999999999999998 4.4403480285397254
+0.65000000000000002 4.5824122977921817
+0.69999999999999996 4.7547300953657805
+0.75 4.967127364091299
+0.80000000000000004 5.235066847455883
+0.84999999999999998 5.5847378184300922
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CLdETable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.47362034704532102
+0.10000000000000001 0.47491905926474354
+0.20000000000000001 0.47888995576016219
+0.29999999999999999 0.48577039747699707
+0.40000000000000002 0.49600447236529754
+0.5 0.51033612253824834
+0.55000000000000004 0.51939564711636421
+0.59999999999999998 0.52999601053219658
+0.65000000000000002 0.54243063363447042
+0.69999999999999996 0.55709600043626406
+0.75 0.5745423101986068
+0.80000000000000004 0.5955596139731949
+0.84999999999999998 0.62133384961954374
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CLdFTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.90000000000000002
+0.10000000000000001 0.90311807020553125
+0.20000000000000001 0.91269165910255234
+0.29999999999999999 0.92942540711957555
+0.40000000000000002 0.95466978792144319
+0.5 0.99077639912631577
+0.55000000000000004 1.0140846260140473
+0.59999999999999998 1.0418655249681836
+0.65000000000000002 1.0751989176465517
+0.69999999999999996 1.1156308773660291
+0.75 1.1654669241038553
+0.80000000000000004 1.2283351742277431
+0.84999999999999998 1.3103805741375305
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CLdSTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.47362034704532102
+0.10000000000000001 0.47491905926474354
+0.20000000000000001 0.47888995576016219
+0.29999999999999999 0.48577039747699707
+0.40000000000000002 0.49600447236529754
+0.5 0.51033612253824834
+0.55000000000000004 0.51939564711636421
+0.59999999999999998 0.52999601053219658
+0.65000000000000002 0.54243063363447042
+0.69999999999999996 0.55709600043626406
+0.75 0.5745423101986068
+0.80000000000000004 0.5955596139731949
+0.84999999999999998 0.62133384961954374
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.023539771205896929
+0.10000000000000001 0.023539771205896929
+0.20000000000000001 0.023539771205896929
+0.29999999999999999 0.023539771205896929
+0.40000000000000002 0.023539771205896929
+0.5 0.023539771205896929
+0.55000000000000004 0.023539771205896929
+0.59999999999999998 0.023539771205896929
+0.65000000000000002 0.023539771205896929
+0.69999999999999996 0.023570925237389694
+0.75 0.024599999999999993
+0.80000000000000004 0.030247612080049068
+0.84999999999999998 0.047133451302578303
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDAlphaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDqHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDdETable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDdFTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.059999999999999998
+0.10000000000000001 0.059999999999999998
+0.20000000000000001 0.059999999999999998
+0.29999999999999999 0.059999999999999998
+0.40000000000000002 0.059999999999999998
+0.5 0.059999999999999998
+0.55000000000000004 0.059999999999999998
+0.59999999999999998 0.059999999999999998
+0.65000000000000002 0.059999999999999998
+0.69999999999999996 0.059999999999999998
+0.75 0.059999999999999998
+0.80000000000000004 0.059999999999999998
+0.84999999999999998 0.059999999999999998
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CDdSTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.02
+0.10000000000000001 -0.020054841909876744
+0.20000000000000001 -0.020222524591593904
+0.29999999999999999 -0.020513071303100643
+0.40000000000000002 -0.02094523495283173
+0.5 -0.021550430665488868
+0.55000000000000004 -0.021932995503956377
+0.59999999999999998 -0.022380626754681252
+0.65000000000000002 -0.022905714968473045
+0.69999999999999996 -0.023525002838738058
+0.75 -0.02426172413338604
+0.80000000000000004 -0.02514924106147853
+0.84999999999999998 -0.026237633306750139
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmAlphaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.64627618942963538
+0.10000000000000001 -0.64804834045644455
+0.20000000000000001 -0.65346680668512014
+0.29999999999999999 -0.66285547776331433
+0.40000000000000002 -0.6768203316012249
+0.5 -0.69637651055298533
+0.55000000000000004 -0.70873863785371261
+0.59999999999999998 -0.72320330880311734
+0.65000000000000002 -0.74017090929930607
+0.69999999999999996 -0.76018245954704933
+0.75 -0.78398873109588763
+0.80000000000000004 -0.81266778401298312
+0.84999999999999998 -0.84783788365692814
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmqHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -14.313462162100775
+0.10000000000000001 -14.352711042196679
+0.20000000000000001 -14.472717028196589
+0.29999999999999999 -14.680653496270313
+0.40000000000000002 -14.989941398683378
+0.5 -15.423063695372557
+0.55000000000000004 -15.6968550623703
+0.59999999999999998 -16.017212710861518
+0.65000000000000002 -16.393004224855215
+0.69999999999999996 -16.836211899779524
+0.75 -17.363463518527414
+0.80000000000000004 -17.998635516951204
+0.84999999999999998 -18.777568577962157
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmdETable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -1.3209346986522785
+0.10000000000000001 -1.324556827737106
+0.20000000000000001 -1.3356317213692692
+0.29999999999999999 -1.3548213830096973
+0.40000000000000002 -1.3833643810309975
+0.5 -1.423335581847218
+0.55000000000000004 -1.4486027403280197
+0.59999999999999998 -1.4781673228922001
+0.65000000000000002 -1.5128476849647463
+0.69999999999999996 -1.5537496267791227
+0.75 -1.60240766284595
+0.80000000000000004 -1.6610252581438825
+0.84999999999999998 -1.7329100122700491
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmdFTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.14999999999999999
+0.10000000000000001 -0.15051967836758853
+0.20000000000000001 -0.15211527651709206
+0.29999999999999999 -0.15490423451992927
+0.40000000000000002 -0.1591116313202405
+0.5 -0.16512939985438596
+0.55000000000000004 -0.16901410433567451
+0.59999999999999998 -0.17364425416136395
+0.65000000000000002 -0.1791998196077586
+0.69999999999999996 -0.18593847956100482
+0.75 -0.19424448735064256
+0.80000000000000004 -0.20472252903795715
+0.84999999999999998 -0.21839676235625508
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CmdSTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -1.3209346986522785
+0.10000000000000001 -1.324556827737106
+0.20000000000000001 -1.3356317213692692
+0.29999999999999999 -1.3548213830096973
+0.40000000000000002 -1.3833643810309975
+0.5 -1.423335581847218
+0.55000000000000004 -1.4486027403280197
+0.59999999999999998 -1.4781673228922001
+0.65000000000000002 -1.5128476849647463
+0.69999999999999996 -1.5537496267791227
+0.75 -1.60240766284595
+0.80000000000000004 -1.6610252581438825
+0.84999999999999998 -1.7329100122700491
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYBetaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.42400486597129344
+0.10000000000000001 -0.42438737266376175
+0.20000000000000001 -0.42554275610925585
+0.29999999999999999 -0.42749510630019616
+0.40000000000000002 -0.43028630647841387
+0.5 -0.43397888313681754
+0.55000000000000004 -0.43618944683375649
+0.59999999999999998 -0.43866055886374411
+0.65000000000000002 -0.4414082637907919
+0.69999999999999996 -0.44445124173280909
+0.75 -0.44781125660470084
+0.80000000000000004 -0.45151371703958082
+0.84999999999999998 -0.45558838388328471
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYpHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYrHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYdATable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYdRTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.13938063155665661
+0.10000000000000001 0.13950637073714633
+0.20000000000000001 0.13988617315746565
+0.29999999999999999 0.14052795777946442
+0.40000000000000002 0.14144549263546152
+0.5 0.14265933169256922
+0.55000000000000004 0.14338599732521415
+0.59999999999999998 0.14419831148250087
+0.65000000000000002 0.14510154839980827
+0.69999999999999996 0.14610184868268297
+0.75 0.1472063666551624
+0.80000000000000004 0.1484234547481138
+0.84999999999999998 0.14976289606975388
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CYdASTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/ClBetaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.068204015914175672
+0.10000000000000001 -0.068440310258530743
+0.20000000000000001 -0.069165818269073198
+0.29999999999999999 -0.07043393917580304
+0.40000000000000002 -0.072347014897974252
+0.5 -0.075083254770445459
+0.55000000000000004 -0.076849604412203287
+0.59999999999999998 -0.078954903161512213
+0.65000000000000002 -0.081480982322299847
+0.69999999999999996 -0.084545006793576016
+0.75 -0.088321694043360807
+0.80000000000000004 -0.093085990856634146
+0.84999999999999998 -0.099303575035669764
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/ClpHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.59645434076824122
+0.10000000000000001 -0.59852077022258476
+0.20000000000000001 -0.60486544650520579
+0.29999999999999999 -0.61595535388528966
+0.40000000000000002 -0.63268548778448996
+0.5 -0.65661431554402061
+0.55000000000000004 -0.67206130788046325
+0.59999999999999998 -0.69047246096006176
+0.65000000000000002 -0.71256340179955602
+0.69999999999999996 -0.73935875500005488
+0.75 -0.77238645100394987
+0.80000000000000004 -0.81405094065161243
+0.84999999999999998 -0.86842464611412251
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/ClrHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.0625
+0.10000000000000001 0.062716532653161891
+0.20000000000000001 0.063381365215455024
+0.29999999999999999 0.064543431049970526
+0.40000000000000002 0.066296513050100217
+0.5 0.06880391660599415
+0.55000000000000004 0.070422543473197721
+0.59999999999999998 0.072351772567234976
+0.65000000000000002 0.074666591503232752
+0.69999999999999996 0.077474366483752014
+0.75 0.080935203062767733
+0.80000000000000004 0.085301053765815482
+0.84999999999999998 0.090998650981772955
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CldATable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.13420222667285422
+0.10000000000000001 0.13466717330008154
+0.20000000000000001 0.13609472546367124
+0.29999999999999999 0.1385899546241901
+0.40000000000000002 0.14235423475151021
+0.5 0.14773822099740458
+0.55000000000000004 0.15121379427310419
+0.59999999999999998 0.15535630371601383
+0.65000000000000002 0.16032676540490004
+0.69999999999999996 0.1663557198750123
+0.75 0.17378695147588866
+0.80000000000000004 0.18316146164661271
+0.84999999999999998 0.19539554537567749
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CldRTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.014117743527838148
+0.10000000000000001 0.014130479540594933
+0.20000000000000001 0.014168949399006652
+0.29999999999999999 0.014233955207864721
+0.40000000000000002 0.014326891519245643
+0.5 0.014449840226687492
+0.55000000000000004 0.014523443559644161
+0.59999999999999998 0.014605722157527713
+0.65000000000000002 0.014697210243074505
+0.69999999999999996 0.014798529792905274
+0.75 0.014910405462309271
+0.80000000000000004 0.015033683261779484
+0.84999999999999998 0.015169354113879307
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CldASTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CnBetaTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0.068364320688840685
+0.10000000000000001 0.068425994061691323
+0.20000000000000001 0.068612282028470653
+0.29999999999999999 0.068927068733204838
+0.40000000000000002 0.069377107210129643
+0.5 0.069972478903010935
+0.55000000000000004 0.070328898599125639
+0.59999999999999998 0.070727327741888266
+0.65000000000000002 0.071170353272646494
+0.69999999999999996 0.071660987075635008
+0.75 0.072202738250341653
+0.80000000000000004 0.072799703551501699
+0.84999999999999998 0.073456681461802426
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CnpHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.03125
+0.10000000000000001 -0.031358266326580946
+0.20000000000000001 -0.031690682607727512
+0.29999999999999999 -0.032271715524985263
+0.40000000000000002 -0.033148256525050109
+0.5 -0.034401958302997075
+0.55000000000000004 -0.035211271736598861
+0.59999999999999998 -0.036175886283617488
+0.65000000000000002 -0.037333295751616376
+0.69999999999999996 -0.038737183241876007
+0.75 -0.040467601531383866
+0.80000000000000004 -0.042650526882907741
+0.84999999999999998 -0.045499325490886477
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CnrHatTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.1340731324268353
+0.10000000000000001 -0.13419408356336524
+0.20000000000000001 -0.13455942342175731
+0.29999999999999999 -0.13517676941634602
+0.40000000000000002 -0.13605936530417087
+0.5 -0.13722698237428232
+0.55000000000000004 -0.13792597718086011
+0.59999999999999998 -0.13870735908712462
+0.65000000000000002 -0.13957620148993535
+0.69999999999999996 -0.14053841116566024
+0.75 -0.14160087000759669
+0.80000000000000004 -0.14277161239295505
+0.84999999999999998 -0.14406004889728546
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CndATable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.026840445334570848
+0.10000000000000001 -0.026933434660016308
+0.20000000000000001 -0.027218945092734252
+0.29999999999999999 -0.027717990924838027
+0.40000000000000002 -0.028470846950302043
+0.5 -0.029547644199480919
+0.55000000000000004 -0.030242758854620841
+0.59999999999999998 -0.03107126074320277
+0.65000000000000002 -0.032065353080980012
+0.69999999999999996 -0.033271143975002464
+0.75 -0.034757390295177736
+0.80000000000000004 -0.036632292329322545
+0.84999999999999998 -0.039079109075135503
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CndRTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 -0.066738423949780343
+0.10000000000000001 -0.066798630555539695
+0.20000000000000001 -0.066980488068031446
+0.29999999999999999 -0.067287788255360512
+0.40000000000000002 -0.067727123545524862
+0.5 -0.068308335617068144
+0.55000000000000004 -0.068656278645590582
+0.59999999999999998 -0.069045232017403743
+0.65000000000000002 -0.069477721149079477
+0.69999999999999996 -0.069956686293734027
+0.75 -0.070485553094552914
+0.80000000000000004 -0.07106832087386665
+0.84999999999999998 -0.071709673992883999
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CndASTable">
+      <table>
+        <independentVar lookup="row">velocities/mach</independentVar>
+        <tableData>
+0 0
+0.10000000000000001 0
+0.20000000000000001 0
+0.29999999999999999 0
+0.40000000000000002 0
+0.5 0
+0.55000000000000004 0
+0.59999999999999998 0
+0.65000000000000002 0
+0.69999999999999996 0
+0.75 0
+0.80000000000000004 0
+0.84999999999999998 0
+</tableData>
+      </table>
+    </function>
+    <function name="aero/mb339/CL">
+      <sum>
+        <property>aero/mb339/CLTable</property>
+        <product>
+          <property>aero/mb339/CLAlphaTable</property>
+          <property>aero/alpha-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CLqHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/q-rad_sec</property>
+              <value>6.187565149462869</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CLdETable</property>
+          <property>mb339/elevator-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CLdFTable</property>
+          <property>mb339/flap-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CLdSTable</property>
+          <property>mb339/pitch-trim-rad</property>
+        </product>
+      </sum>
+    </function>
+    <function name="aero/mb339/CD">
+      <sum>
+        <property>aero/mb339/CDTable</property>
+        <product>
+          <value>0.060168131236107578</value>
+          <pow>
+            <property>aero/mb339/CL</property>
+            <value>2</value>
+          </pow>
+        </product>
+        <product>
+          <property>aero/mb339/CDqHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/q-rad_sec</property>
+              <value>6.187565149462869</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CDdETable</property>
+          <property>mb339/elevator-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CDdFTable</property>
+          <property>mb339/flap-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CDdSTable</property>
+          <property>mb339/pitch-trim-rad</property>
+        </product>
+      </sum>
+    </function>
+    <function name="aero/mb339/Cm">
+      <sum>
+        <property>aero/mb339/CmTable</property>
+        <product>
+          <property>aero/mb339/CmAlphaTable</property>
+          <property>aero/alpha-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CmqHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/q-rad_sec</property>
+              <value>6.187565149462869</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CmdETable</property>
+          <property>mb339/elevator-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CmdFTable</property>
+          <property>mb339/flap-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CmdSTable</property>
+          <property>mb339/pitch-trim-rad</property>
+        </product>
+      </sum>
+    </function>
+    <function name="aero/mb339/CY">
+      <sum>
+        <product>
+          <property>aero/mb339/CYBetaTable</property>
+          <property>aero/beta-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CYpHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/p-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CYrHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/r-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CYdATable</property>
+          <property>mb339/aileron-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CYdRTable</property>
+          <property>mb339/rudder-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CYdASTable</property>
+          <property>mb339/spoiler-rad</property>
+        </product>
+      </sum>
+    </function>
+    <function name="aero/mb339/Cl">
+      <sum>
+        <product>
+          <property>aero/mb339/ClBetaTable</property>
+          <property>aero/beta-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/ClpHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/p-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/ClrHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/r-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CldATable</property>
+          <property>mb339/aileron-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CldRTable</property>
+          <property>mb339/rudder-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CldASTable</property>
+          <property>mb339/spoiler-rad</property>
+        </product>
+      </sum>
+    </function>
+    <function name="aero/mb339/Cn">
+      <sum>
+        <product>
+          <property>aero/mb339/CnBetaTable</property>
+          <property>aero/beta-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CnpHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/p-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CnrHatTable</property>
+          <quotient>
+            <product>
+              <property>velocities/r-rad_sec</property>
+              <value>35.629921259842519</value>
+            </product>
+            <product>
+              <value>2</value>
+              <property>velocities/vt-fps</property>
+            </product>
+          </quotient>
+        </product>
+        <product>
+          <property>aero/mb339/CndATable</property>
+          <property>mb339/aileron-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CndRTable</property>
+          <property>mb339/rudder-rad</property>
+        </product>
+        <product>
+          <property>aero/mb339/CndASTable</property>
+          <property>mb339/spoiler-rad</property>
+        </product>
+      </sum>
+    </function>
+    <axis name="X">
+      <function name="aero/mb339/load_X">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <sum>
+            <product>
+              <value>-1</value>
+              <property>aero/mb339/CD</property>
+              <cos>
+                <property>aero/alpha-rad</property>
+              </cos>
+            </product>
+            <product>
+              <property>aero/mb339/CL</property>
+              <sin>
+                <property>aero/alpha-rad</property>
+              </sin>
+            </product>
+          </sum>
+        </product>
+      </function>
+    </axis>
+    <axis name="Y">
+      <function name="aero/mb339/load_Y">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <property>aero/mb339/CY</property>
+        </product>
+      </function>
+    </axis>
+    <axis name="Z">
+      <function name="aero/mb339/load_Z">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <sum>
+            <product>
+              <value>-1</value>
+              <property>aero/mb339/CD</property>
+              <sin>
+                <property>aero/alpha-rad</property>
+              </sin>
+            </product>
+            <product>
+              <value>-1</value>
+              <property>aero/mb339/CL</property>
+              <cos>
+                <property>aero/alpha-rad</property>
+              </cos>
+            </product>
+          </sum>
+        </product>
+      </function>
+    </axis>
+    <axis name="ROLL">
+      <function name="aero/mb339/load_ROLL">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <product>
+            <property>aero/mb339/Cl</property>
+            <value>35.629921259842519</value>
+          </product>
+        </product>
+      </function>
+    </axis>
+    <axis name="PITCH">
+      <function name="aero/mb339/load_PITCH">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <product>
+            <property>aero/mb339/Cm</property>
+            <value>6.187565149462869</value>
+          </product>
+        </product>
+      </function>
+    </axis>
+    <axis name="YAW">
+      <function name="aero/mb339/load_YAW">
+        <product>
+          <property>aero/qbar-psf</property>
+          <value>207.74347104249765</value>
+          <product>
+            <property>aero/mb339/Cn</property>
+            <value>35.629921259842519</value>
+          </product>
+        </product>
+      </function>
+    </axis>
+  </aerodynamics>
+</fdm_config>
