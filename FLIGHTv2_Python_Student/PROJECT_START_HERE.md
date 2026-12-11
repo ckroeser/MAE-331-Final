@@ -26,7 +26,7 @@ Open **notebooks/00_project_start_here.ipynb**. Run the preflight/setup cells.
 Replace `PAIR = None` with your assigned integer, then run the selection cell:
 
 | PAIR | Assignment |
-|---|---|
+| --- | --- |
 | 1 | F-16 / F4N |
 | 2 | DHC-6 / C-130 |
 | 3 | MD-11 / B747 |
@@ -47,7 +47,7 @@ review the changes and reconfirm in notebook 00.
 ## 3. Use notebooks 10, 11 and 12
 
 | Notebook | Role |
-|---|---|
+| --- | --- |
 | 00 | Save and verify the assigned pair |
 | 10 | Your pair's trim, finite-difference A/B matrices, modes and disturbance response |
 | 11 | Your pair's stored polar data, fit quality and limitations |
@@ -127,7 +127,7 @@ a representative load calculation and trim before doing sweeps.
 ## Troubleshooting
 
 | Symptom | Action |
-|---|---|
+| --- | --- |
 | `ModuleNotFoundError: flightv2` | Install from the extracted folder in the environment used by the notebook kernel. |
 | `cannot import load_project` | An older package is active. Reinstall from this folder, select that environment and restart the kernel. |
 | Kernel/data folder mismatch | Use one working copy; the error prints both paths. Reinstall from the intended copy. |

@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11.4
+matplotlib>=3.8
+
+[benchmarks]
+jsbsim
+
+[notebooks]
+notebook>=7
+ipykernel>=6
+ipython>=8

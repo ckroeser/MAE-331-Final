@@ -1,0 +1,14 @@
+{
+  "format": "flightv2.project_selection",
+  "version": 1,
+  "pair": 4,
+  "members": [
+    "P51",
+    "PC7"
+  ],
+  "manifest_sha256": "5b0a67a8d329f983219c485db8fade918b418f381c2ba6c91fc2bc91dade74f5",
+  "aircraft_sha256": {
+    "P51": "93b8c3e0dd78f93817fb0a07e64ca2d729b2658182c16148afab247e08208331",
+    "PC7": "b8b8cacd1a5dacb56305cc6d432b63b55176235ed8e761e10ab7e669e076034c"
+  }
+}
