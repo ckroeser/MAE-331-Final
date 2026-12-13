@@ -1,0 +1,2 @@
+[console_scripts]
+flightv2 = flightv2.__main__:main
