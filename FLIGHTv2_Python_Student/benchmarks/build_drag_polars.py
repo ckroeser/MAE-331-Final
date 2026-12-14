@@ -99,7 +99,9 @@ def main():
             source=md.geometry.get('source','Built-in MB339 geometry/handbook model; drag calibration includes user CFD intercept.')
             result['aircraft'][name]={'source':source,'mass_kg':md.mSim,'wing_area_m2':md.S,'curves':curves}
         axes[0].set(xlabel='CL',ylabel='CD');axes[1].set(xlabel='CL',ylabel='L/D (sampled curve)')
-        for ax in axes:ax.grid(alpha=.3);ax.legend(fontsize=8)
+        for ax in axes:
+            ax.axvline(.50,color='.35',linestyle='--',linewidth=1.2,label='CL = 0.50')
+            ax.grid(alpha=.3);ax.legend(fontsize=8)
         fig.suptitle(f'{left} / {right}: model-derived clean, moment-trimmed polars')
         fig.savefig(out/f'{left}_{right}_polars.png',dpi=150);plt.close(fig)
     (out/'polars.json').write_text(json.dumps(result,indent=2)+'\n')
